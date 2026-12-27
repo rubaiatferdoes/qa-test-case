@@ -1,0 +1,535 @@
+{
+  "status": "draft",
+  "approval": "not human-approved (allow-draft)",
+  "generated": "2026-11-25",
+  "scenarios": [
+    {
+      "id": "SC-001",
+      "module": "dad_selection",
+      "operation": "fp_4101",
+      "requirements": [
+        "REQ-001",
+        "BR-001"
+      ],
+      "screen": "SCR-001",
+      "repeat_on": [
+        "SCR-002"
+      ],
+      "layer": "UI",
+      "category": "positive",
+      "technique": "checklist (display)",
+      "description": "Both DAD options are offered at transaction initiation",
+      "expected": "\"Create New DAD Account\" and \"Use Existing DAD Account\" are shown; choosing \"Use Existing DAD Account\" opens the \"Dropdown for existing DAD\"",
+      "source": "DOC-001 §2.1 #1, §2.7 #1, §4 callouts",
+      "priority": "P0",
+      "status": "active",
+      "questions": [
+        "Q-001",
+        "Q-003"
+      ]
+    },
+    {
+      "id": "SC-002",
+      "module": "dad_selection",
+      "operation": "fp_4101",
+      "requirements": [
+        "REQ-002",
+        "BR-002"
+      ],
+      "screen": "SCR-001",
+      "repeat_on": [
+        "SCR-002"
+      ],
+      "layer": "UI",
+      "category": "decision",
+      "technique": "decision table",
+      "description": "With a BTB entitlement amount entered, the user proceeds only after linking a DAD or choosing create-new. Rules: (1) no DAD choice; (2) existing DAD linked; (3) \"Create New DAD Account\" chosen",
+      "expected": "Rule 1: the user cannot proceed and an error message is shown (text: Q-006 a). Rules 2 and 3: the user can proceed",
+      "source": "DOC-001 §2.1 #2, §2.6 Table 2, §2.7 #2",
+      "priority": "P0",
+      "status": "active",
+      "questions": [
+        "Q-002",
+        "Q-004",
+        "Q-006"
+      ]
+    },
+    {
+      "id": "SC-003",
+      "module": "dad_selection",
+      "operation": "fp_4101",
+      "requirements": [
+        "REQ-003",
+        "BR-003"
+      ],
+      "screen": "SCR-001",
+      "repeat_on": [
+        "SCR-002"
+      ],
+      "layer": "UI",
+      "category": "positive",
+      "technique": "equivalence (valid class)",
+      "description": "An existing DAD chosen from the dropdown is linked to the transaction",
+      "expected": "The chosen DAD account is saved as the transaction's linked DAD",
+      "source": "DOC-001 §2.1 #3, §4 callout \"Dropdown for existing DAD\"",
+      "priority": "P0",
+      "status": "active",
+      "questions": [
+        "Q-001",
+        "Q-015"
+      ]
+    },
+    {
+      "id": "SC-004",
+      "module": "dad_selection",
+      "operation": "fp_4101",
+      "requirements": [
+        "BR-001",
+        "BR-003"
+      ],
+      "screen": "SCR-001",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "negative",
+      "technique": "error guessing",
+      "description": "Switch the DAD choice before saving: use existing → pick a DAD → switch to create-new → save",
+      "expected": "ASSUMPTION — verify (Q-003): only the last choice is saved; the DAD picked first is not linked",
+      "source": "DOC-001 §2.1 #1, #3",
+      "priority": "P2",
+      "status": "active",
+      "questions": [
+        "Q-003"
+      ]
+    },
+    {
+      "id": "SC-005",
+      "module": "dad_selection",
+      "operation": "fp_4101",
+      "requirements": [
+        "REQ-004",
+        "BR-004"
+      ],
+      "screen": "SCR-001",
+      "repeat_on": [
+        "SCR-002"
+      ],
+      "layer": "UI",
+      "category": "state",
+      "technique": "state transition",
+      "description": "With \"Create New DAD Account\", the DAD is created at authorization, not at entry",
+      "expected": "After entry: no new DAD account exists for the transaction. After authorization: a new DAD account exists and is linked to it",
+      "source": "DOC-001 §2.1 #4, §2.7 #3",
+      "priority": "P0",
+      "status": "active",
+      "questions": [
+        "Q-010",
+        "Q-014"
+      ]
+    },
+    {
+      "id": "SC-006",
+      "module": "dad_selection",
+      "operation": "fp_4101",
+      "requirements": [
+        "BR-004"
+      ],
+      "screen": "SCR-001",
+      "repeat_on": [
+        "SCR-002"
+      ],
+      "layer": "UI",
+      "category": "state",
+      "technique": "state transition (reject path)",
+      "description": "The authorizer rejects a create-new transaction",
+      "expected": "ASSUMPTION — verify (Q-010): no DAD account is created",
+      "source": "DOC-001 §2.1 #4",
+      "priority": "P1",
+      "status": "active",
+      "questions": [
+        "Q-010",
+        "Q-014"
+      ]
+    },
+    {
+      "id": "SC-007",
+      "module": "dad_selection",
+      "operation": "fp_4101",
+      "requirements": [
+        "BR-005"
+      ],
+      "screen": "SCR-001",
+      "repeat_on": [
+        "SCR-002"
+      ],
+      "layer": "UI",
+      "category": "data",
+      "technique": "consistency check",
+      "description": "The new DAD account carries the predefined DAD product configuration",
+      "expected": "The new account's product settings equal the predefined DAD product's (settings to compare: Q-011)",
+      "source": "DOC-001 §2.1 #4, §2.7 #3",
+      "priority": "P1",
+      "status": "active",
+      "questions": [
+        "Q-011"
+      ]
+    },
+    {
+      "id": "SC-008",
+      "module": "dad_selection",
+      "operation": "fp_4101",
+      "requirements": [
+        "REQ-004"
+      ],
+      "screen": "SCR-001",
+      "repeat_on": [
+        "SCR-002"
+      ],
+      "layer": "UI",
+      "category": "permission",
+      "technique": "role matrix (maker = checker)",
+      "description": "The maker of a create-new transaction tries to authorize it; a second user then authorizes it",
+      "expected": "ASSUMPTION — verify (Q-014): the maker cannot authorize own transaction; the second user can, and the DAD is created",
+      "source": "DOC-001 §2.1 #4 \"at the authorization stage\"",
+      "priority": "P1",
+      "status": "active",
+      "questions": [
+        "Q-014"
+      ]
+    },
+    {
+      "id": "SC-009",
+      "module": "dad_selection",
+      "operation": "fp_4101",
+      "requirements": [
+        "REQ-002"
+      ],
+      "screen": "SCR-001",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "regression",
+      "technique": "regression",
+      "description": "A transaction with no BTB entitlement amount still saves and authorizes",
+      "expected": "Saved and authorized with no DAD error (ASSUMPTION — verify Q-016); \"BTB Allow %\", \"BTB Amount Ccy\" and \"If PSF and BTB Allow Then Please Click\" keep their values",
+      "source": "DOC-001 §2.1 #2 \"When a BTB entitlement amount is entered\", §4 image1",
+      "priority": "P1",
+      "status": "active",
+      "questions": [
+        "Q-016",
+        "Q-026"
+      ]
+    },
+    {
+      "id": "SC-010",
+      "module": "dad_selection",
+      "operation": "fp_4102",
+      "requirements": [
+        "REQ-002"
+      ],
+      "screen": "SCR-002",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "regression",
+      "technique": "regression",
+      "description": "A transaction with no BTB entitlement amount still saves and authorizes",
+      "expected": "Saved and authorized with no DAD error (ASSUMPTION — verify Q-016); the fields of the old FP-4102 screen keep their values (fields: Q-001)",
+      "source": "DOC-001 §2.1 #2, §4 \"4102 - Existing UI\"",
+      "priority": "P1",
+      "status": "active",
+      "questions": [
+        "Q-001",
+        "Q-016",
+        "Q-026"
+      ]
+    },
+    {
+      "id": "SC-011",
+      "module": "bill_realization",
+      "operation": "fp_4108",
+      "requirements": [
+        "REQ-006",
+        "REQ-007",
+        "BR-007",
+        "BR-008",
+        "BR-009"
+      ],
+      "screen": "SCR-003",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "boundary",
+      "technique": "boundary values",
+      "description": "Credit amount against the BTB entitlement of the associated transaction: entitlement − 0.01 / equal / + 0.01",
+      "expected": "Below: blocked, error message shown (text: Q-006 b). Equal: accepted. Above: accepted",
+      "source": "DOC-001 §2.2 #1–#4, §2.6 Table 2, §2.7 #4–#5",
+      "priority": "P0",
+      "status": "active",
+      "questions": [
+        "Q-002",
+        "Q-005",
+        "Q-006"
+      ]
+    },
+    {
+      "id": "SC-012",
+      "module": "bill_realization",
+      "operation": "fp_4112",
+      "requirements": [
+        "REQ-006",
+        "REQ-007",
+        "BR-007",
+        "BR-008",
+        "BR-009"
+      ],
+      "screen": "SCR-004",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "boundary",
+      "technique": "boundary values",
+      "description": "Credit amount against the BTB entitlement of the associated transaction: entitlement − 0.01 / equal / + 0.01",
+      "expected": "Below: blocked, error message shown (text: Q-006 b). Equal: accepted. Above: accepted",
+      "source": "DOC-001 §2.2 #1–#4, §2.6 Table 2, §2.7 #4–#5",
+      "priority": "P0",
+      "status": "active",
+      "questions": [
+        "Q-001",
+        "Q-002",
+        "Q-005",
+        "Q-006"
+      ]
+    },
+    {
+      "id": "SC-013",
+      "module": "bill_realization",
+      "operation": "fp_4108",
+      "requirements": [
+        "REQ-005",
+        "BR-006"
+      ],
+      "screen": "SCR-003",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "integration",
+      "technique": "consistency check",
+      "description": "The DAD linked in FP-4101 loads in FP-4108. Data: DAD linked as existing; DAD created by create-new",
+      "expected": "The FP-4101 transaction's DAD account number shows where the callout \"DAD will load here\" points (field: Q-013)",
+      "source": "DOC-001 §2.1 #5, §2.7 #9, §4 callout \"DAD will load here here\"",
+      "priority": "P1",
+      "status": "active",
+      "questions": [
+        "Q-001",
+        "Q-013"
+      ]
+    },
+    {
+      "id": "SC-014",
+      "module": "bill_realization",
+      "operation": "fp_4108",
+      "requirements": [
+        "REQ-006"
+      ],
+      "screen": "SCR-003",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "regression",
+      "technique": "regression",
+      "description": "A bill whose transaction has no BTB entitlement still realizes",
+      "expected": "Realized with no entitlement error (ASSUMPTION — verify Q-022); \"BTB LC %\", \"BTB LC Amount(Ccy)\", \"BTB LC Amount(Lcy)\" and \"FC Account for BTB Payment\" still show and keep their values",
+      "source": "DOC-001 §2.2, §4 image2",
+      "priority": "P1",
+      "status": "active",
+      "questions": [
+        "Q-022",
+        "Q-026"
+      ]
+    },
+    {
+      "id": "SC-015",
+      "module": "bill_realization",
+      "operation": "fp_4112",
+      "requirements": [
+        "REQ-006"
+      ],
+      "screen": "SCR-004",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "regression",
+      "technique": "regression",
+      "description": "A bill whose transaction has no BTB entitlement still realizes",
+      "expected": "Realized with no entitlement error (ASSUMPTION — verify Q-022)",
+      "source": "DOC-001 §2.2, §2.6 Table 2",
+      "priority": "P1",
+      "status": "active",
+      "questions": [
+        "Q-001",
+        "Q-022",
+        "Q-026"
+      ]
+    },
+    {
+      "id": "SC-016",
+      "module": "payment_processing",
+      "operation": "fp_4068",
+      "requirements": [
+        "REQ-005",
+        "BR-006"
+      ],
+      "screen": "SCR-005",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "integration",
+      "technique": "consistency check",
+      "description": "The DAD linked in FP-4101 loads in FP-4068. Data: DAD linked as existing; DAD created by create-new",
+      "expected": "The FP-4101 transaction's DAD account loads where the callout \"DAD entry from 4101 will load here\" points (field: Q-013)",
+      "source": "DOC-001 §2.1 #5, §2.7 #9, §4 callout \"DAD entry from 4101 will load here\"",
+      "priority": "P1",
+      "status": "active",
+      "questions": [
+        "Q-007",
+        "Q-013"
+      ]
+    },
+    {
+      "id": "SC-017",
+      "module": "payment_processing",
+      "operation": "fp_4068",
+      "requirements": [
+        "REQ-008",
+        "BR-010"
+      ],
+      "screen": "SCR-005",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "positive",
+      "technique": "equivalence (valid class)",
+      "description": "Payment with the linked DAD as source account",
+      "expected": "The payment is processed from the linked DAD account",
+      "source": "DOC-001 §2.3 #1–#2, §2.6 Table 2, §2.7 #6",
+      "priority": "P0",
+      "status": "active",
+      "questions": [
+        "Q-007"
+      ]
+    },
+    {
+      "id": "SC-018",
+      "module": "payment_processing",
+      "operation": "fp_4068",
+      "requirements": [
+        "REQ-008",
+        "BR-011"
+      ],
+      "screen": "SCR-005",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "negative",
+      "technique": "equivalence (invalid classes)",
+      "description": "Payment with a wrong source account. Classes: (a) a non-DAD account; (b) a DAD account not linked to this transaction",
+      "expected": "Each class: processing is blocked and an error message is shown (text: Q-006 c)",
+      "source": "DOC-001 §2.3 #3, §2.7 #6",
+      "priority": "P0",
+      "status": "active",
+      "questions": [
+        "Q-006",
+        "Q-007",
+        "Q-009"
+      ]
+    },
+    {
+      "id": "SC-019",
+      "module": "payment_processing",
+      "operation": "fp_4068",
+      "requirements": [
+        "REQ-008"
+      ],
+      "screen": "SCR-005",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "regression",
+      "technique": "regression",
+      "description": "The existing \"Foreign Currency Account\" fields still work on a payment from the linked DAD",
+      "expected": "\"FC Account No\", \"Balance\", \"Payment RateType\", \"Payment Currency\", \"Payment Exchange Rate\" and \"Payment Amount Ccy\" still show and keep their values",
+      "source": "DOC-001 §2.3, §4 image3",
+      "priority": "P1",
+      "status": "active",
+      "questions": [
+        "Q-022",
+        "Q-026"
+      ]
+    },
+    {
+      "id": "SC-020",
+      "module": "dad_transfer",
+      "operation": "dad_to_dad_transfer",
+      "requirements": [
+        "REQ-009",
+        "BR-013"
+      ],
+      "screen": "SCR-006",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "positive",
+      "technique": "equivalence (valid class)",
+      "description": "Transfer between two DAD accounts, using the fields source DAD account, destination DAD account and transfer amount",
+      "expected": "The three fields are offered and the transfer is processed (what the tester sees — balances, reference: Q-008)",
+      "source": "DOC-001 §2.4 #1, #2, #4",
+      "priority": "P0",
+      "status": "active",
+      "questions": [
+        "Q-008",
+        "Q-020"
+      ]
+    },
+    {
+      "id": "SC-021",
+      "module": "dad_transfer",
+      "operation": "dad_to_dad_transfer",
+      "requirements": [
+        "REQ-009",
+        "BR-012"
+      ],
+      "screen": "SCR-006",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "decision",
+      "technique": "decision table",
+      "description": "Account-type check. Rules: (1) source non-DAD, destination DAD; (2) source DAD, destination non-DAD; (3) both non-DAD",
+      "expected": "Each rule: the transfer is not processed and an error message is shown (text: Q-006 d)",
+      "source": "DOC-001 §2.4 #3, §2.6 Table 2, §2.7 #7",
+      "priority": "P0",
+      "status": "active",
+      "questions": [
+        "Q-006",
+        "Q-008",
+        "Q-009"
+      ]
+    },
+    {
+      "id": "SC-022",
+      "module": "audit",
+      "operation": "audit_log",
+      "requirements": [
+        "REQ-010",
+        "BR-014"
+      ],
+      "screen": "SCR-001..SCR-006",
+      "repeat_on": [],
+      "layer": "UI",
+      "category": "audit",
+      "technique": "checklist (audit)",
+      "description": "One audit record per action: DAD creation, DAD selection, transfer, bill realization, payment",
+      "expected": "Each record holds User ID, date and time, action performed and account details",
+      "source": "DOC-001 §2.5 #1–#2, §2.7 #8",
+      "priority": "P1",
+      "status": "blocked (Q-012)",
+      "questions": [
+        "Q-012"
+      ]
+    }
+  ],
+  "not_covered": [
+    {
+      "id": "REQ-011",
+      "decision": "Out",
+      "reason": "Deprecated in the analysis — a project condition, not system behaviour (Q-017)"
+    }
+  ]
+}
