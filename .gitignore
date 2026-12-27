@@ -1,0 +1,11 @@
+.env
+.idea/
+node_modules/
+tools/observe/node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+~$*
+# screenshots of a live application may show customer data — keep them out of git
+projects/*/observation/screens/
+projects/*/extracted/_converted/

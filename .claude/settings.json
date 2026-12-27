@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python scripts/new_project.py:*)",
+      "Bash(python scripts/extract_docs.py:*)",
+      "Bash(python scripts/check_env.py:*)",
+      "Bash(python scripts/check_requirements.py:*)",
+      "Bash(python scripts/check_test_cases.py:*)",
+      "Bash(python scripts/check_traceability.py:*)",
+      "Bash(python scripts/diff_docs.py:*)",
+      "Bash(node tools/observe/observe.mjs:*)",
+      "Bash(node tools/observe/selftest.mjs)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Edit(./.env)",
+      "Write(./.env)",
+      "Edit(./projects/*/inputs/**)",
+      "Write(./projects/*/inputs/**)"
+    ]
+  }
+}

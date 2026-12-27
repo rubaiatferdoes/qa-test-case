@@ -1,0 +1,97 @@
+# Technical_Scope_SEBL_DAD_Account_Instructions.docx  (DOC-001)
+
+TECHNICAL SCOPE OF WORK
+Implementation of Individual DAD A/C Related Instructions – SEBL
+[Table 1]
+| Document Type | Technical Scope of Work |
+|---|---|
+| Product | BankUltimus Trade Finance Module |
+| Primary Area | Trade Finance / DAD Account Handling and Transaction Control |
+| Customer | Southeast Bank PLC (SEBL) |
+| Source Basis | CR for SEBL Implementation of Individual DAD A/C Related Instructions – SEBPLC |
+
+# 1. Introduction
+The objective of this Change Request is to enhance BankUltimus Trade Finance processing to support the required handling and control of Deferred/Designated Account (DAD) accounts for the specified trade-finance fast paths. The change introduces an option to create a new DAD account or select an existing DAD account, enforces DAD linkage when a Back-to-Back (BTB) entitlement amount is entered, validates bill-realization credit against the BTB entitlement, restricts payment processing to the linked DAD account, supports DAD-to-DAD transfer through a new path, and records audit information for the specified actions.
+This scope is based on the supplied SEBL Change Request Form. Details not defined in that request are identified as confirmation points and are not treated as approved business rules.
+# 2. Scope of Work
+The following work packages are included in the technical scope.
+## 2.1 DAD Account Selection / Creation – FP-4101 and FP-4102
+- Provide the user with the option to select either “Create New DAD Account” or “Use Existing DAD Account” during transaction initiation in FP-4101 and FP-4102.
+- When a BTB entitlement amount is entered, enforce mandatory DAD account selection or creation before the user can proceed.
+- When “Use Existing DAD Account” is selected, allow the user to link an existing DAD account to the transaction.
+- When “Create New DAD Account” is selected, automatically create the DAD account at the authorization stage using the existing predefined DAD product configuration.
+- Maintain the DAD account association consistently for the related transaction processing paths.
+## 2.2 Bill Realization – FP-4108 and FP-4112
+- Retrieve/check the associated BTB entitlement amount during bill realization.
+- Validate the user-entered credit amount against the associated BTB entitlement.
+- Allow processing only when the credit amount is equal to or greater than the BTB entitlement amount.
+- Block the transaction when the credit amount is less than the BTB entitlement and display an error message. The exact wording of the message is not specified in the source CR.
+## 2.3 Payment Processing – FP-4068
+- Validate the source account selected for payment processing.
+- Permit payment only from the DAD account linked to the relevant transaction.
+- Block processing when the selected source account is not the linked DAD account.
+## 2.4 New DAD-to-DAD Transfer Path
+- Introduce a new transaction path for transferring funds from one DAD account to another DAD account.
+- Provide fields/selection controls for source DAD account, destination DAD account, and transfer amount.
+- Validate that both the source and destination accounts are DAD accounts.
+- Process the transfer when the stated DAD account-type validation passes. Other transfer validations and accounting behavior are not defined in the source CR and require confirmation if needed.
+## 2.5 Audit and Logging
+- Record the specified DAD account creation, account selection, transfer, bill realization, and payment actions.
+- Each audit record must include User ID, date and time, action performed, and account details.
+- Maintain consistent DAD linkage and transaction information across the specified related fast paths.
+## 2.6 Applicability / Fast Path Summary
+[Table 2]
+| Fast Path / Area | Scope / Expected Behavior |
+|---|---|
+| FP-4101 | DAD account selection or creation; enforce DAD linkage when BTB entitlement is entered. |
+| FP-4102 | DAD account selection or creation; enforce DAD linkage when BTB entitlement is entered. |
+| FP-4108 | Bill-realization credit amount must be equal to or greater than BTB entitlement. |
+| FP-4112 | Bill-realization credit amount must be equal to or greater than BTB entitlement. |
+| FP-4068 | Payment source must be the linked DAD account. |
+| New path | DAD-to-DAD transfer; both source and destination must be DAD accounts. |
+| FP-4111 | Listed in the overall CR fast-path scope, but detailed workflow/expected behavior is not specified; confirmation required before implementation. |
+
+## 2.7 Acceptance Criteria
+- The system displays options to create a new DAD account or use an existing DAD account in FP-4101 and FP-4102.
+- When a BTB entitlement amount is entered, the user cannot proceed without linking a DAD account or selecting the create-new option.
+- A new DAD account is automatically created at authorization using the predefined product configuration when the create-new option was selected.
+- During bill realization in FP-4108 and FP-4112, a credit amount equal to or greater than the BTB entitlement is accepted.
+- During bill realization, a credit amount below the BTB entitlement is blocked with an error message.
+- In FP-4068, payment is allowed only from the DAD account linked to the relevant transaction; a non-DAD or unlinked source account is blocked.
+- The new transfer path validates that both source and destination accounts are DAD accounts before processing.
+- Audit logs capture User ID, date/time, action performed, and account details for account creation, selection, transfer, realization, and payment.
+- DAD linkage and related transaction data remain consistent across the specified fast paths.
+- The expected behavior of FP-4111 is confirmed before it is included in implementation and final acceptance.
+# 3. Out of Scope
+- Changes to BTB entitlement calculation logic.
+- Modification of the predefined product configuration for DAD accounts.
+- Changes to GL posting or accounting rules.
+- Enhancements to MIS, regulatory, or other reporting.
+- Bulk DAD account creation or mass-update facility.
+- Integration with external or third-party systems.
+- Changes to the overall Trade Finance workflow beyond the specified paths.
+- Infrastructure, database, or performance-tuning changes.
+- Any additional behavior for FP-4111 until the required business workflow is confirmed.
+# 4. UI Changes impacts:
+- 4101 - Existing UI
+[image: image1.png]
+- NEW UI (After Change)
+[image: image1.png — SAME picture as the one after "4101 - Existing UI"]
+[callout: Check box for open existing dad dropdown]
+[callout: Dropdown for existing DAD]
+- 4102 - Existing UI
+[image: image1.png — SAME picture as the one after "4101 - Existing UI"]
+- NEW UI (After Change)
+[image: image1.png — SAME picture as the one after "4101 - Existing UI"]
+[callout: Check box for open existing dad dropdown]
+[callout: Dropdown for existing DAD]
+- 4108 Existing UI
+[image: image2.png]
+4108     NEW UI (After Change)
+[image: image2.png — SAME picture as the one after "4108 Existing UI"]
+[callout: DAD will load here here]
+4068 – Existing UI
+[image: image3.png]
+4068: NEW UI (After Change)
+[image: image3.png — SAME picture as the one after "4068 – Existing UI"]
+[callout: DAD entry from 4101 will load here]

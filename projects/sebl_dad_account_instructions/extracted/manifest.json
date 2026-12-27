@@ -1,0 +1,24 @@
+{
+  "files": 1,
+  "unreadable": [],
+  "documents": [
+    {
+      "n": 1,
+      "doc_id": "DOC-001",
+      "file": "Technical_Scope_SEBL_DAD_Account_Instructions.docx",
+      "type": "docx",
+      "error": null,
+      "headings": 11,
+      "tables": 2,
+      "callouts": 6,
+      "images": [
+        "01_media/image1.png",
+        "01_media/image2.png",
+        "01_media/image3.png"
+      ],
+      "image_uses": 8,
+      "text_file": "01_Technical_Scope_SEBL_DAD_Account_Instructions.docx.txt",
+      "chars": 7383
+    }
+  ]
+}

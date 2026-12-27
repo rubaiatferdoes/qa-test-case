@@ -1,0 +1,14 @@
+{
+  "name": "qa-test-case-observe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only browser walker for /srs:explore — log in, navigate, capture screens and fields; never writes",
+  "scripts": {
+    "observe": "node observe.mjs",
+    "selftest": "node selftest.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}
